@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>IndianVibz : Restaurant Management - Employee</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/bootstrap/css/font-awesome.min.css">
+
+    <!-- Your CSS (keep order: common first, then page-specific) -->
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+
+    <style>
+        .table-container { width: auto; overflow-x: auto !important; }
+        .tooltip-inner { background-color: #ff7a00; color: #111; font-weight: 700; }
+        .dashbordbody { padding: 10px; }
+        .brand-badge{
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            font-weight:800;
+            letter-spacing:0.3px;
+        }
+        .brand-dot{
+            width:12px;height:12px;border-radius:50%;
+            background: #ff7a00;
+            box-shadow: 0 0 12px rgba(255,122,0,0.6);
+        }
+    </style>
+
+    <!-- Icons -->
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+    <!-- Vendor JS -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JS -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="employee.js"></script>
+
+    <script src="resources/script/sweetalert.min.js"></script>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div id="dismiss"><i class="fas fa-arrow-left"></i></div>
+
+        <div class="sidebar-header text-center">
+            <div class="text-center">
+                <h2 class="iv-top-title text-white">IndianVibz Restaurant</h2>
+                <div class="iv-top-subtitle text-white">
+                    Management Dashboard
+                </div>
+            </div>
+
+        </div>
+
+        <ul class="list-unstyled components">
+
+            <li>
+                <a href="http://localhost:8080/mainwindow">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#adminMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-user-shield"></i> Administration
+                </a>
+                <ul class="collapse list-unstyled" id="adminMenu">
+                    <li class="EMPLOYEE"><a href="http://localhost:8080/employee">Employees</a></li>
+                    <li class="USER"><a href="http://localhost:8080/user">Users</a></li>
+                    <li class="PRIVILAGE"><a href="http://localhost:8080/privilage">Privileges</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#restaurantMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-utensils"></i> Restaurant
+                </a>
+                <ul class="collapse list-unstyled" id="restaurantMenu">
+                    <li class="CUSTOMER"><a href="http://localhost:8080/customer">Customers</a></li>
+                    <li class="DININGTABLE"><a href="http://localhost:8080/diningtable">Dining Tables</a></li>
+                    <li class="ORDERS"><a href="http://localhost:8080/orders">Orders</a></li>
+                    <li class="BILL"><a href="http://localhost:8080/bill">Bills</a></li>
+                    <li class="PAYMENT"><a href="http://localhost:8080/payment">Payments</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#inventoryMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-warehouse"></i> Inventory
+                </a>
+                <ul class="collapse list-unstyled" id="inventoryMenu">
+                    <li class="INVENTORYITEM"><a href="http://localhost:8080/inventoryitem">Inventory Items</a></li>
+                    <li class="MENUITEM"><a href="http://localhost:8080/menuitem">Menu Items</a></li>
+                    <li class="MENUITEMRECIPE"><a href="http://localhost:8080/menuitemrecipe">Recipes</a></li>
+                    <li class="STOCKMOVEMENT"><a href="http://localhost:8080/stockmovement">Stock Movements</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#purchaseMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-truck"></i> Purchasing
+                </a>
+                <ul class="collapse list-unstyled" id="purchaseMenu">
+                    <li class="SUPPLIER"><a href="http://localhost:8080/supplier">Suppliers</a></li>
+                    <li class="PURCHASEORDER"><a href="http://localhost:8080/purchaseorder">Purchase Orders</a></li>
+                    <li class="GOODSRECEIPT"><a href="http://localhost:8080/goodsreceipt">Goods Receipt (GRN)</a></li>
+                    <li class="SUPPLIERINVENTORYITEM"><a href="http://localhost:8080/supplierinventoryitem">Supplier Items</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="content">
+
+        <nav class="navbar navbar-expand-lg cardhead">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow" style="color:#fff;">
+                            <i class="fa fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="iv-title m-0">Employee Management</h2>
+                    <div class="text-white-50" style="font-size: 12px;">
+                        Manage staff details, roles, and status
+                    </div>
+                </div>
+
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 190px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown">
+                                    <img id="profileImage" class="profileImage">
+                                    <span class="loggedUserNameField" id="lblLogUser">User</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#" data-toggle="modal"
+                                       data-target="#settingsModal">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="btnSignoutMC()">
+                                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+        </nav>
+
+
+        <!-- Content -->
+        <div class="container-fluid dashbordbody p-0">
+
+            <div class="row" id="ui">
+                <div class="col-md-12">
+                    <div class="card cardstyle">
+<!--                        <div class="card-header text-center cardhead">-->
+<!--                            <h3 class="m-0">Employee Management</h3>-->
+<!--                            <small>Manage staff details, roles, and status</small>-->
+<!--                        </div>-->
+
+                        <div class="card-body">
+
+
+
+                                <ul class="nav nav-tabs mb-2">
+                                    <li class="nav-item" onclick="changeTab('form')">
+                                        <a class="nav-link active" id="tbForm" href="#">Employee Add Form</a>
+                                    </li>
+                                    <li class="nav-item" onclick="changeTab('table')">
+                                        <a class="nav-link" id="tbTable" href="#">Employee View Table</a>
+                                    </li>
+                                </ul>
+
+                                <div class="row p-3" style="background-color: #DADDE1" id="divFrom">
+                                    <div class="col-md-12">
+                                        <form class="" id="employeeform" onsubmit="return false">
+
+
+                                            <div class="row">
+                                                <div class="col-md-12 pull-right text-right">
+                                                    <p class="font-weight-bold text-dark"><span
+                                                            style="color:red; font-size:24px"><b>*</b></span> Required</p>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label class="" for="txtNumber"> <b>Employee Number : <span
+                                                                        style="color:red; font-size:24px">*</span></b></label>
+                                                                <input type="text" id="txtNumber" placeholder="Enter Number Here"
+                                                                       class="form-control" required disabled/>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group">
+                                                                <label class="" for="txtCallingname"> <b>Employee Calling Name :
+                                                                    <span style="color:red; font-size:24px">*</span></b></label>
+                                                                <input type="text" id="txtCallingname" placeholder="eg :- Johne"
+                                                                       class="form-control" required
+                                                                       data-toggle="tooltip" data-placement="bottom"
+                                                                       title="eg :- Johne"
+                                                                       onkeyup="textFieldBinder(txtCallingname,'^([A-Z][a-z]+)$','employee','callingname','oldemployee')"/>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label class="" for="txtFullname"> <b>Employee Full Name : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <textarea id="txtFullname" placeholder="Enter Full Name Here"
+                                                                  class="form-control" required
+                                                                  onkeyup="textFieldBinder(txtFullname,'^([a-zA-Z]+|[a-zA-Z]+\\s{1}[a-zA-Z]{1,}|[a-zA-Z]+\\s{1}[a-zA-Z]{3,}\\s{1}[a-zA-Z]{1,})$','employee','fullname','oldemployee')">
+                                                    </textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group" id="print-form">
+                                                        <script>
+                                                            // (parentid, photofeildId,labletext,lablesize,type, maxsize,datarequerd,object, property , oldobject )
+                                                            fileChooser('print-form', 'flePhoto', 'Photo', 4, ['.jpg', '.png'], 5, true, 'employee', 'photo', 'oldemployee');
+                                                        </script>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="" for="txtNIC"> <b>Employee NIC : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <input type="text" id="txtNIC"
+                                                               placeholder="9 digite plus vVxX or 12 digits"
+                                                               class="form-control" required
+                                                               data-toggle="tooltip" data-placement="bottom"
+                                                               title="9 digite plus vVxX or 12 digits"
+                                                               onkeyup="nicTestFieldBinder(txtNIC,'^(([0-9]{9}[vVxX])|([0-9]{12}))$','','','')"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="" for="cmbGender"><b>Gender : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <select id="cmbGender" class="form-control" disabled required
+                                                                onchange="comboBoxBinder(cmbGender,'','employee','genderId','oldemployee')"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group">
+                                                        <label class="" for="dteDOBirth"> <b>Birth Date : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <input type="date" id="dteDOBirth" class="form-control" disabled
+                                                               required
+                                                               onkeyup="textFieldBinder(dteDOBirth,'','employee','dobirth','oldemployee')"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="" for="txtAddress"> <b>Employee Address : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <textarea id="txtAddress" placeholder="Enter Address Here"
+                                                                  class="form-control" required
+                                                                  onkeyup="textFieldBinder(txtAddress,'^([\\w\\/\\-,\\s]{2,})$','employee','address','oldemployee')"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="" for="txtDescription"> <b>Employee Description : </b></label>
+                                                        <textarea id="txtDescription"
+                                                                  placeholder="Enter Description Here (optional)"
+                                                                  class="form-control"
+                                                                  onkeyup="textFieldBinder(txtDescription,'^.*$','employee','description','oldemployee')"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label class="" for="txtMobile"> <b>Employee Mobile-Number : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <input type="text" id="txtMobile"
+                                                               placeholder="Enter Mobile-Number Here"
+                                                               class="form-control" required
+                                                               onkeyup="textFieldBinder(txtMobile,'^0\\d{9}$','employee','mobile','oldemployee')"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label class="" for="txtLand"> <b>Employee Land-Number :<span
+                                                                style="visibility: hidden; font-size:24px">*</span>
+                                                        </b></label>
+                                                        <input type="text" id="txtLand"
+                                                               placeholder="Enter Land-Number Here (optional)"
+                                                               class="form-control"
+                                                               onkeyup="textFieldBinder(txtLand,'^0\\d{9}$','employee','land','oldemployee')"/>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label class="" for="cmbCivilstatus"><b>Civilstatus : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <select id="cmbCivilstatus" class="form-control" required
+                                                                onchange="comboBoxBinder(cmbCivilstatus,'','employee','civilstatusId','oldemployee')"></select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label class="" for="cmbDesignation"><b> Employee Designation :
+                                                            <span style="color:red; font-size:24px">*</span></b></label>
+                                                        <select id="cmbDesignation" class="form-control" required
+                                                                onchange="comboBoxBinder(cmbDesignation,'','employee','designationId','oldemployee')"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="" for="dteDOAssignment"> <b>Employee Assignment Date :
+                                                            <span style="color:red; font-size:24px">*</span></b></label>
+                                                        <input type="date" id="dteDOAssignment" class="form-control"
+                                                               required
+                                                               onkeyup="textFieldBinder(dteDOAssignment,'','employee','doassignment','oldemployee')"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="" for="cmbEmployeestatus"><b>Employee Status : <span
+                                                                style="color:red; font-size:24px">*</span></b></label>
+                                                        <select id="cmbEmployeestatus" class="form-control" required
+                                                                onchange="comboBoxBinder(cmbEmployeestatus,'','employee','employeestatusId','oldemployee')"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="text-right">
+                                                <button class="btn btn-outline-info " type="button" id="btnClear" style="width: 25%">
+                                                    <i class="fas fa-recycle mr-2"></i> Clear
+                                                </button>
+                                                <button class="btn btn-outline-warning" type="submit" id="btnUpdate"
+                                                        style="width: 25%"> <i class="fas fa-edit mr-2"></i> Update</button>
+                                                <button class="btn btn-outline-success" style="width: 25%" type="submit" id="btnAdd">
+                                                    <i class='fas fa-plus-circle mr-2'></i>Add
+                                                </button>
+
+                                            </div>
+
+
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="row p-3 formcontent" id="divTable">
+                                    <div class="container-fluid">
+
+                                        <input type="button" class="btn tblbtnprint font-weight-bold" value="Print Table"
+                                               id="btnPrintTable" onclick="btnPrintTableMC()"/>
+                                        <div class="float-right">
+                                            <input placeholder="Search" class="form-control" type="text"
+                                                   id="txtSearchName"/>
+                                        </div>
+
+                                    </div>
+
+
+                                    <hr/>
+                                    <div class="table-responsive" id="tableParent" class="table-container ml-2">
+
+                                        <script>
+
+                                            function getNameColumn(ob) {
+                                                return ob.callingname + "(" + ob.number + ")";
+                                            }
+
+                                            var metadata = [
+                                                {name: 'Number', search: true, datatype: 'text', property: 'number'},
+                                                {name: 'Name', search: true, datatype: 'text', property: 'callingname'},
+                                                {name: 'Mobile', search: true, datatype: 'text', property: 'mobile'},
+                                                {
+                                                    name: 'Designation',
+                                                    search: true,
+                                                    datatype: 'text',
+                                                    property: 'designationId.name'
+                                                },
+                                                {
+                                                    name: 'Status',
+                                                    search: true,
+                                                    datatype: 'text',
+                                                    property: 'employeestatusId.name'
+                                                }
+                                            ];
+                                            table("tableParent", "tblEmployee", metadata, true);
+
+                                        </script>
+
+
+                                    </div>
+
+                                    <div>
+                                        <div style="display: inline-block ; float: left">
+                                            <select class="form-control input" id="cmbPageSize"
+                                                    style="width: 80px;">
+                                                <option selected value="10">10</option>
+                                                <option value="15">15</option>
+                                                <option value="30">30</option>
+                                                <option value="500">500</option>
+                                                <option value="1000">1000</option>
+                                            </select>
+                                            <script>
+                                                cmbPageSize.onchange = function chnagePageSize() {
+                                                    activepage = 1;
+                                                    btnSearchMC();
+                                                };
+                                            </script>
+                                        </div>
+                                        <div style="display: inline-block; margin-left: 10px;">
+                                            <ul id="pagination" class="pagination"></ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        <div class="card-footer">
+                            <div id="err" style="display:none;"></div>
+
+                        </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+    <table id="printformtable" class="mt-5" style="display: none">
+        <tbody>
+        <tr>
+            <td>Employee Number :</td>
+            <td id="x"><input type="text" id="tdnum" style="border: 0px solid; border-color: white"></td>
+        </tr>
+        <tr>
+            <td>Employee Full Name :</td>
+            <td id="tdfname"></td>
+        </tr>
+        <tr>
+            <td>Employee Calling Name :</td>
+            <td id="tdcname"></td>
+        </tr>
+        <tr>
+            <td>Employee Nic :</td>
+            <td id="tdnic"></td>
+        </tr>
+        <tr>
+            <td>Employee Gender :</td>
+            <td id="tdgender"></td>
+        </tr>
+        <tr>
+            <td>Employee DOB :</td>
+            <td id="tddob"></td>
+        </tr>
+        <tr>
+            <td>Employee Civil Status :</td>
+            <td id="tdcvstatus"></td>
+        </tr>
+        <tr>
+            <td>Employee Address :</td>
+            <td id="tdaddress"></td>
+        </tr>
+        <tr>
+            <td>Employee Photo :</td>
+            <td><img id="tdphoto" width="100px" height="100px"></td>
+        </tr>
+        <tr>
+            <td>Employee Mobile Nmber :</td>
+            <td id="tdmobile"></td>
+        </tr>
+        <tr>
+            <td>Employee Land Number :</td>
+            <td id="tdland"></td>
+        </tr>
+        <tr>
+            <td>Employee Designation :</td>
+            <td id="tddesg"></td>
+        </tr>
+        <tr>
+            <td>Employee Assign Date :</td>
+            <td id="tdasdate"></td>
+        </tr>
+        <tr>
+            <td>Employee Status :</td>
+            <td id="tdestatus"></td>
+        </tr>
+        <tr>
+            <td>Employee Description :</td>
+            <td id="tddesc"></td>
+        </tr>
+        </tbody>
+    </table>
+
+
+
+<!-- Settings Modal-->
+<div class="modal fade" id="settingsModal" tabindex="-1" role="dialog"
+     aria-labelledby="settingsModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">
+                    <i class="fas fa-cog"></i> Settings
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="changePasswordForm" onsubmit="return false">
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label for="txtUsernameView"><b>Username</b></label>
+                            <div readonly class="form-control-plaintext" id="txtUsernameView"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label for="txtCurrentPassword"><b>Current Password</b></label>
+                            <input type="password"
+                                   class="form-control form-control-sm changePasswordFields"
+                                   id="txtCurrentPassword"
+                                   onkeyup="textFieldBinder(txtCurrentPassword, '^[0-9]{5,}$', 'changePassword', 'currentPassword', 'oldChangePassword')">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label for="txtNewPassword"><b>New Password</b></label>
+                            <input type="password"
+                                   class="form-control form-control-sm changePasswordFields"
+                                   id="txtNewPassword"
+                                   onkeyup="passwordFieldBinder(txtNewPassword, txtConfirmPassword, '^[0-9]{5,}$', 'changePassword', '', 'oldChangePassword')">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label for="txtConfirmPassword"><b>Confirm Password</b></label>
+                            <input type="password"
+                                   class="form-control form-control-sm changePasswordFields"
+                                   id="txtConfirmPassword"
+                                   onkeyup="passwordFieldBinder(txtNewPassword, txtConfirmPassword, '^[0-9]{5,}$', 'changePassword', 'newPassword', 'oldChangePassword')">
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="brnClosechnagepasswordmodle" class="btn btn-secondary" data-dismiss="modal">
+                    Close
+                </button>
+                <button type="button" class="btn btn-info" onclick="btnSaveChangePasswordMC()">
+                    Save changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ONE overlay only -->
+<div class="overlay"></div>
+
+<script>
+    function hideOverlay(){
+        document.querySelectorAll(".overlay").forEach(o => o.classList.remove("active"));
+        document.querySelectorAll(".modal-backdrop").forEach(b => b.remove());
+        document.body.classList.remove("modal-open");
+    }
+
+    window.addEventListener("load", hideOverlay);
+
+    document.addEventListener("click", function(e){
+        if(e.target.classList && e.target.classList.contains("overlay")){
+            hideOverlay();
+        }
+    });
+</script>
+
+
+
+</body>
+</html>

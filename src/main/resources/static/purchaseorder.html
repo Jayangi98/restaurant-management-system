@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>IndianVibz : Purchase Order</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="resources/bootstrap/css/font-awesome.min.css"/>
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="resources/style/common.css"/>
+    <link rel="stylesheet" href="resources/style/home.css"/>
+    <link rel="stylesheet" href="resources/style/style3.css"/>
+
+    <style>
+        .table-container { overflow-x: auto !important; }
+        .cardstyle { margin-top: 10px; }
+        .sub-title { font-weight: 700; margin: 12px 0 8px; }
+        .mini-table td, .mini-table th { padding: 6px 8px; }
+        .total-box { font-size: 18px; font-weight: 700; }
+        .row-btn { white-space: nowrap; }
+    </style>
+
+    <!-- Icons -->
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+    <!-- Vendor JS -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JS helpers -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="resources/script/sweetalert.min.js"></script>
+
+    <!-- Module JS -->
+    <script src="purchaseorder.js"></script>
+</head>
+
+<body>
+<div class="wrapper">
+    <div id="content">
+
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg cardhead">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow" style="color:#fff;">
+                            <i class="fa fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="iv-title m-0">Purchase Order</h2>
+                    <div class="text-white-50" style="font-size: 12px;">
+                        Create PO + Add multiple items
+                    </div>
+                </div>
+
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 190px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown">
+                                    <img id="profileImage" class="profileImage">
+                                    <span class="loggedUserNameField" id="lblLogUser">User</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#settingsModal">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="btnSignoutMC()">
+                                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+        </nav>
+
+        <div class="container-fluid p-0">
+            <div class="card cardstyle">
+                <div class="card-body">
+
+                    <!-- Tabs -->
+                    <ul class="nav nav-tabs mb-2">
+                        <li class="nav-item" onclick="changeTab('form')">
+                            <a class="nav-link active" id="tbForm" href="#">Purchase Order Form</a>
+                        </li>
+                        <li class="nav-item" onclick="changeTab('table')">
+                            <a class="nav-link" id="tbTable" href="#">Purchase Orders Table</a>
+                        </li>
+                    </ul>
+
+                    <!-- =========================
+                         FORM (HEADER + ITEMS)
+                         ========================= -->
+                    <div class="p-3" style="background-color:#DADDE1" id="divFrom">
+                        <form id="poForm" onsubmit="return false">
+
+                            <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <p class="font-weight-bold text-dark">
+                                        <span style="color:red; font-size:24px"><b>*</b></span> Required
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- ========== PO HEADER ========== -->
+                            <div class="sub-title">Purchase Order Header</div>
+
+                            <div class="row">
+
+                                <!-- Supplier -->
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label><b>Supplier : <span style="color:red; font-size:24px">*</span></b></label>
+                                        <select id="cmbSupplier" class="form-control" onchange="cmbSupplierCH()"></select>
+                                    </div>
+                                </div>
+
+                                <!-- PO Date (auto) -->
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label><b>PO Date : <span style="color:red; font-size:24px">*</span></b></label>
+                                        <input type="text" id="txtPODate" class="form-control" disabled>
+                                    </div>
+                                </div>
+
+                                <!-- Status -->
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label><b>Status : <span style="color:red; font-size:24px">*</span></b></label>
+                                        <select id="cmbStatus" class="form-control" onchange="cmbStatusCH()">
+                                            <option value="">-- Select --</option>
+                                            <option value="NEW">NEW</option>
+                                            <option value="SENT">SENT</option>
+                                            <option value="RECEIVED">RECEIVED</option>
+                                            <option value="CANCELLED">CANCELLED</option>
+                                        </select>
+                                        <small class="text-muted">Edit enum values if different.</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <!-- Created By (auto) -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label><b>Created By : <span style="color:red; font-size:24px">*</span></b></label>
+                                        <input type="text" id="txtCreatedBy" class="form-control" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="text-right mb-2">
+                                <button class="btn btn-outline-info" type="button" id="btnClear">
+                                    <i class="fas fa-recycle mr-2"></i> Clear
+                                </button>
+                                <button class="btn btn-outline-warning" type="button" id="btnUpdate">
+                                    <i class="fas fa-edit mr-2"></i> Update Header
+                                </button>
+                                <button class="btn btn-outline-success" type="button" id="btnAdd">
+                                    <i class="fas fa-plus-circle mr-2"></i> Create PO
+                                </button>
+                            </div>
+
+                            <hr/>
+
+                            <!-- ========== PO ITEMS ========== -->
+                            <div class="sub-title">Purchase Order Items</div>
+
+                            <div class="row">
+
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label><b>Inventory Item : <span style="color:red; font-size:24px">*</span></b></label>
+                                        <select id="cmbInventoryItem" class="form-control"></select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label><b>Qty : <span style="color:red; font-size:24px">*</span></b></label>
+                                        <input id="txtQty" type="number" step="0.01" min="0" class="form-control" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label><b>Unit Cost : <span style="color:red; font-size:24px">*</span></b></label>
+                                        <input id="txtUnitCost" type="number" step="0.01" min="0" class="form-control" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-1 d-flex align-items-end">
+                                    <button type="button" class="btn btn-primary w-100" id="btnAddItem" title="Add item row">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <div class="table-container">
+                                <table class="table table-bordered table-striped mini-table" id="tblPoItems">
+                                    <thead>
+                                    <tr>
+                                        <th style="width: 70px;">#</th>
+                                        <th>Inventory Item</th>
+                                        <th style="width: 150px;">Qty</th>
+                                        <th style="width: 160px;">Unit Cost</th>
+                                        <th style="width: 160px;">Line Total</th>
+                                        <th style="width: 120px;">Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+                            <div class="text-right total-box">
+                                Total: <span id="lblTotal">0.00</span>
+                            </div>
+
+                            <div class="text-right mt-2">
+                                <button type="button" class="btn btn-success" id="btnSaveItems">
+                                    <i class="fas fa-save mr-2"></i> Save Items
+                                </button>
+                            </div>
+
+                            <small class="text-muted d-block mt-2">
+                                ✅ Workflow: Create PO → Add rows → Save Items. (Header must exist first to get po_id)
+                            </small>
+
+                        </form>
+                    </div>
+
+                    <!-- =========================
+                         TABLE VIEW (PO LIST)
+                         ========================= -->
+                    <div class="row p-3 formcontent" id="divTable">
+                        <div class="container-fluid">
+
+                            <input type="button" class="btn tblbtnprint font-weight-bold" value="Print Table"
+                                   id="btnPrintTable" onclick="btnPrintTableMC()"/>
+
+                            <div class="float-right">
+                                <input placeholder="Search" class="form-control" type="text" id="txtSearchName"/>
+                            </div>
+                        </div>
+
+                        <hr/>
+
+                        <div class="table-responsive" id="tableParent">
+                            <script>
+                                var metadata = [
+                                    {name: 'PO ID', search: true, datatype: 'text', property: 'po_id'},
+                                    {name: 'Supplier', search: true, datatype: 'text', property: 'supplier_id.supplier_name'},
+                                    {name: 'Created By', search: true, datatype: 'text', property: 'created_by_user_id.userName'},
+                                    {name: 'Date', search: true, datatype: 'text', property: 'po_date'},
+                                    {name: 'Status', search: true, datatype: 'text', property: 'status'}
+                                ];
+                                table("tableParent", "tblPurchaseOrder", metadata, true);
+                            </script>
+                        </div>
+
+                        <div class="mt-2">
+                            <div style="display:inline-block; float:left">
+                                <select class="form-control input" id="cmbPageSize" style="width:80px;">
+                                    <option selected value="10">10</option>
+                                    <option value="15">15</option>
+                                    <option value="30">30</option>
+                                    <option value="500">500</option>
+                                </select>
+                                <script>
+                                    cmbPageSize.onchange = function () {
+                                        activepage = 1;
+                                        btnSearchMC();
+                                    };
+                                </script>
+                            </div>
+
+                            <div style="display:inline-block; margin-left:10px;">
+                                <ul id="pagination" class="pagination"></ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+                    <div id="err" style="display:none;"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Optional: Settings modal (if you already use it in other pages).
+     If you don't have it, you can remove this block safely. -->
+<div class="modal fade" id="settingsModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-cog"></i> Settings</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted m-0">Settings content goes here (optional).</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

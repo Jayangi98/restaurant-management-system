@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>IndianVibz : Restaurant Management - Menu Item</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/bootstrap/css/font-awesome.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+
+    <style>
+        .table-container { width: auto; overflow-x: auto !important; }
+        .tooltip-inner { background-color: #ff7a00; color: #111; font-weight: 700; }
+        .dashbordbody { padding: 10px; }
+    </style>
+
+    <!-- Icons -->
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+    <!-- Vendor JS -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JS -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="menuitem.js"></script>
+
+    <script src="resources/script/sweetalert.min.js"></script>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div id="dismiss"><i class="fas fa-arrow-left"></i></div>
+
+        <div class="sidebar-header text-center">
+            <div class="text-center">
+                <h2 class="iv-top-title text-white">IndianVibz Restaurant</h2>
+                <div class="iv-top-subtitle text-white">Management Dashboard</div>
+            </div>
+        </div>
+
+        <ul class="list-unstyled components">
+
+            <li>
+                <a href="http://localhost:8080/mainwindow">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#adminMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-user-shield"></i> Administration
+                </a>
+                <ul class="collapse list-unstyled" id="adminMenu">
+                    <li class="EMPLOYEE"><a href="http://localhost:8080/employee">Employees</a></li>
+                    <li class="USER"><a href="http://localhost:8080/user">Users</a></li>
+                    <li class="PRIVILAGE"><a href="http://localhost:8080/privilage">Privileges</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#restaurantMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-utensils"></i> Restaurant
+                </a>
+                <ul class="collapse list-unstyled" id="restaurantMenu">
+                    <li class="CUSTOMER"><a href="http://localhost:8080/customer">Customers</a></li>
+                    <li class="DININGTABLE"><a href="http://localhost:8080/diningtable">Dining Tables</a></li>
+                    <li class="ORDERS"><a href="http://localhost:8080/orders">Orders</a></li>
+                    <li class="BILL"><a href="http://localhost:8080/bill">Bills</a></li>
+                    <li class="PAYMENT"><a href="http://localhost:8080/payment">Payments</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#inventoryMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-warehouse"></i> Inventory
+                </a>
+                <ul class="collapse list-unstyled" id="inventoryMenu">
+                    <li class="INVENTORYITEM"><a href="http://localhost:8080/inventoryitem">Inventory Items</a></li>
+                    <li class="MENUITEM active"><a href="http://localhost:8080/menuitem">Menu Items</a></li>
+                    <li class="MENUITEMRECIPE"><a href="http://localhost:8080/menuitemrecipe">Recipes</a></li>
+                    <li class="STOCKMOVEMENT"><a href="http://localhost:8080/stockmovement">Stock Movements</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#purchaseMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-truck"></i> Purchasing
+                </a>
+                <ul class="collapse list-unstyled" id="purchaseMenu">
+                    <li class="SUPPLIER"><a href="http://localhost:8080/supplier">Suppliers</a></li>
+                    <li class="PURCHASEORDER"><a href="http://localhost:8080/purchaseorder">Purchase Orders</a></li>
+                    <li class="GOODSRECEIPT"><a href="http://localhost:8080/goodsreceipt">Goods Receipt (GRN)</a></li>
+                    <li class="SUPPLIERINVENTORYITEM"><a href="http://localhost:8080/supplierinventoryitem">Supplier Items</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="content">
+
+        <nav class="navbar navbar-expand-lg cardhead">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow" style="color:#fff;">
+                            <i class="fa fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="iv-title m-0">Menu Item Management</h2>
+                    <div class="text-white-50" style="font-size: 12px;">
+                        Manage menu item details, category, price, and availability
+                    </div>
+                </div>
+
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 190px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown">
+                                    <img id="profileImage" class="profileImage">
+                                    <span class="loggedUserNameField" id="lblLogUser">User</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#" data-toggle="modal"
+                                       data-target="#settingsModal">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="btnSignoutMC()">
+                                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <div class="container-fluid dashbordbody p-0">
+
+            <div class="row" id="ui">
+                <div class="col-md-12">
+                    <div class="card cardstyle">
+
+                        <div class="card-body">
+
+                            <ul class="nav nav-tabs mb-2">
+                                <li class="nav-item" onclick="changeTab('form')">
+                                    <a class="nav-link active" id="tbForm" href="#">Menu Item Add Form</a>
+                                </li>
+                                <li class="nav-item" onclick="changeTab('table')">
+                                    <a class="nav-link" id="tbTable" href="#">Menu Item View Table</a>
+                                </li>
+                            </ul>
+
+                            <!-- FORM -->
+                            <div class="row p-3" style="background-color: #DADDE1" id="divFrom">
+                                <div class="col-md-12">
+                                    <form id="menuitemform" onsubmit="return false">
+
+                                        <div class="row">
+                                            <div class="col-md-12 pull-right text-right">
+                                                <p class="font-weight-bold text-dark">
+                                                    <span style="color:red; font-size:24px"><b>*</b></span> Required
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="txtItemCode"><b>Item Code : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <input type="text" id="txtItemCode" class="form-control" disabled required>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-8">
+                                                <div class="form-group">
+                                                    <label for="txtName"><b>Item Name : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <input type="text" id="txtName" class="form-control" placeholder="eg :- Chicken Biryani"
+                                                           required
+                                                           data-toggle="tooltip" data-placement="bottom" title="Item Name"
+                                                           onkeyup="textFieldBinder(txtName,'^.{2,150}$','menuitem','name','oldmenuitem')">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="cmbCategory"><b>Category : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <select id="cmbCategory" class="form-control" required
+                                                            onchange="comboBoxBinder(cmbCategory,'','menuitem','category','oldmenuitem')"></select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="txtBasePrice"><b>Base Price (LKR) : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <input type="text" id="txtBasePrice" class="form-control" placeholder="eg :- 1250.00"
+                                                           required
+                                                           data-toggle="tooltip" data-placement="bottom" title="eg :- 1250.00"
+                                                           onkeyup="textFieldBinder(txtBasePrice,'^\\d+(\\.\\d{1,2})?$','menuitem','basePrice','oldmenuitem')">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <div class="form-group">
+                                                    <label for="txtDescription"><b>Description :</b></label>
+                                                    <textarea id="txtDescription" class="form-control" rows="2"
+                                                              placeholder="Optional description"
+                                                              onkeyup="textFieldBinder(txtDescription,'^.*$','menuitem','description','oldmenuitem')"></textarea>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="cmbAvailability"><b>Availability : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <select id="cmbAvailability" class="form-control" required
+                                                            onchange="comboBoxBinder(cmbAvailability,'','menuitem','isAvailable','oldmenuitem')">
+                                                        <option value="true">Available</option>
+                                                        <option value="false">Not Available</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="text-right">
+                                            <button class="btn btn-outline-info" type="button" id="btnClear" style="width: 25%">
+                                                <i class="fas fa-recycle mr-2"></i> Clear
+                                            </button>
+                                            <button class="btn btn-outline-warning" type="submit" id="btnUpdate" style="width: 25%">
+                                                <i class="fas fa-edit mr-2"></i> Update
+                                            </button>
+                                            <button class="btn btn-outline-success" type="submit" id="btnAdd" style="width: 25%">
+                                                <i class='fas fa-plus-circle mr-2'></i> Add
+                                            </button>
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- TABLE -->
+                            <div class="row p-3 formcontent" id="divTable">
+                                <div class="container-fluid">
+
+                                    <input type="button" class="btn tblbtnprint font-weight-bold" value="Print Table"
+                                           id="btnPrintTable" onclick="btnPrintTableMC()"/>
+
+                                    <div class="float-right">
+                                        <input placeholder="Search" class="form-control" type="text" id="txtSearchName"/>
+                                    </div>
+
+                                </div>
+
+                                <hr/>
+
+                                <div class="table-responsive" id="tableParent" class="table-container ml-2">
+                                    <script>
+                                        var metadata = [
+                                            {name: 'Item Code', search: true, datatype: 'text', property: 'itemCode'},
+                                            {name: 'Name', search: true, datatype: 'text', property: 'name'},
+                                            {name: 'Category', search: true, datatype: 'text', property: 'category.name'},
+                                            {name: 'Base Price', search: true, datatype: 'text', property: 'basePrice'},
+                                            {name: 'Available', search: true, datatype: 'text', property: 'isAvailable'}
+                                        ];
+                                        table("tableParent", "tblMenuItem", metadata, true);
+                                    </script>
+                                </div>
+
+                                <div>
+                                    <div style="display: inline-block ; float: left">
+                                        <select class="form-control input" id="cmbPageSize" style="width: 80px;">
+                                            <option selected value="10">10</option>
+                                            <option value="15">15</option>
+                                            <option value="30">30</option>
+                                            <option value="500">500</option>
+                                            <option value="1000">1000</option>
+                                        </select>
+                                        <script>
+                                            cmbPageSize.onchange = function () {
+                                                activepage = 1;
+                                                btnSearchMC();
+                                            };
+                                        </script>
+                                    </div>
+                                    <div style="display: inline-block; margin-left: 10px;">
+                                        <ul id="pagination" class="pagination"></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <div id="err" style="display:none;"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Settings Modal (same as your employee page) -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" role="dialog"
+         aria-labelledby="settingsModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content" id="modalContent">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">
+                        <i class="fas fa-cog"></i> Settings
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="changePasswordForm" onsubmit="return false">
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label for="txtUsernameView"><b>Username</b></label>
+                                <div readonly class="form-control-plaintext" id="txtUsernameView"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label for="txtCurrentPassword"><b>Current Password</b></label>
+                                <input type="password"
+                                       class="form-control form-control-sm changePasswordFields"
+                                       id="txtCurrentPassword"
+                                       onkeyup="textFieldBinder(txtCurrentPassword, '^[0-9]{5,}$', 'changePassword', 'currentPassword', 'oldChangePassword')">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label for="txtNewPassword"><b>New Password</b></label>
+                                <input type="password"
+                                       class="form-control form-control-sm changePasswordFields"
+                                       id="txtNewPassword"
+                                       onkeyup="passwordFieldBinder(txtNewPassword, txtConfirmPassword, '^[0-9]{5,}$', 'changePassword', '', 'oldChangePassword')">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label for="txtConfirmPassword"><b>Confirm Password</b></label>
+                                <input type="password"
+                                       class="form-control form-control-sm changePasswordFields"
+                                       id="txtConfirmPassword"
+                                       onkeyup="passwordFieldBinder(txtNewPassword, txtConfirmPassword, '^[0-9]{5,}$', 'changePassword', 'newPassword', 'oldChangePassword')">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="brnClosechnagepasswordmodle" class="btn btn-secondary" data-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="button" class="btn btn-info" onclick="btnSaveChangePasswordMC()">
+                        Save changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONE overlay only -->
+    <div class="overlay"></div>
+
+    <script>
+        function hideOverlay(){
+            document.querySelectorAll(".overlay").forEach(o => o.classList.remove("active"));
+            document.querySelectorAll(".modal-backdrop").forEach(b => b.remove());
+            document.body.classList.remove("modal-open");
+        }
+
+        window.addEventListener("load", hideOverlay);
+
+        document.addEventListener("click", function(e){
+            if(e.target.classList && e.target.classList.contains("overlay")){
+                hideOverlay();
+            }
+        });
+    </script>
+
+</div>
+</body>
+</html>

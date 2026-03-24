@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>IndianVibz : Restaurant Management - Dining Table</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/bootstrap/css/font-awesome.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+
+    <style>
+        .table-container { width: auto; overflow-x: auto !important; }
+        .tooltip-inner { background-color: #ff7a00; color: #111; font-weight: 700; }
+        .dashbordbody { padding: 10px; }
+    </style>
+
+    <!-- Icons -->
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+    <!-- Vendor JS -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JS -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="diningtable.js"></script>
+
+    <script src="resources/script/sweetalert.min.js"></script>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div id="dismiss"><i class="fas fa-arrow-left"></i></div>
+
+        <div class="sidebar-header text-center">
+            <div class="text-center">
+                <h2 class="iv-top-title text-white">IndianVibz Restaurant</h2>
+                <div class="iv-top-subtitle text-white">Management Dashboard</div>
+            </div>
+        </div>
+
+        <ul class="list-unstyled components">
+            <li>
+                <a href="http://localhost:8080/mainwindow">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#restaurantMenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    <i class="fas fa-utensils"></i> Restaurant
+                </a>
+                <ul class="collapse list-unstyled" id="restaurantMenu">
+                    <li class="CUSTOMER"><a href="http://localhost:8080/customer">Customers</a></li>
+                    <li class="DININGTABLE active"><a href="http://localhost:8080/diningtable">Dining Tables</a></li>
+                    <li class="ORDERS"><a href="http://localhost:8080/orders">Orders</a></li>
+                    <li class="BILL"><a href="http://localhost:8080/bill">Bills</a></li>
+                    <li class="PAYMENT"><a href="http://localhost:8080/payment">Payments</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="content">
+
+        <nav class="navbar navbar-expand-lg cardhead">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow" style="color:#fff;">
+                            <i class="fa fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="iv-title m-0">Dining Table Management</h2>
+                    <div class="text-white-50" style="font-size: 12px;">
+                        Manage table numbers, capacity, and availability status
+                    </div>
+                </div>
+
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 190px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown">
+                                    <img id="profileImage" class="profileImage">
+                                    <span class="loggedUserNameField" id="lblLogUser">User</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#" onclick="btnSignoutMC()">
+                                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <div class="container-fluid dashbordbody p-0">
+
+            <div class="row" id="ui">
+                <div class="col-md-12">
+                    <div class="card cardstyle">
+
+                        <div class="card-body">
+
+                            <ul class="nav nav-tabs mb-2">
+                                <li class="nav-item" onclick="changeTab('form')">
+                                    <a class="nav-link active" id="tbForm" href="#">Dining Table Add Form</a>
+                                </li>
+                                <li class="nav-item" onclick="changeTab('table')">
+                                    <a class="nav-link" id="tbTable" href="#">Dining Table View Table</a>
+                                </li>
+                            </ul>
+
+                            <!-- FORM -->
+                            <div class="row p-3" style="background-color: #DADDE1" id="divFrom">
+                                <div class="col-md-12">
+                                    <form id="diningtableform" onsubmit="return false">
+
+                                        <div class="row">
+                                            <div class="col-md-12 pull-right text-right">
+                                                <p class="font-weight-bold text-dark">
+                                                    <span style="color:red; font-size:24px"><b>*</b></span> Required
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+
+<!--                                            <div class="col-md-3">-->
+<!--                                                <div class="form-group">-->
+<!--                                                    <label for="txtTableId"><b>Table ID : <span style="color:red; font-size:24px">*</span></b></label>-->
+<!--                                                    <input type="text" id="txtTableId" class="form-control" disabled>-->
+<!--                                                </div>-->
+<!--                                            </div>-->
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="txtTableNo"><b>Table No : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <input type="text" id="txtTableNo" class="form-control" placeholder="eg: T01"
+                                                           required
+                                                           data-toggle="tooltip" data-placement="bottom" title="eg: T01"
+                                                           onkeyup="textFieldBinder(txtTableNo,'^.{1,20}$','diningTable','table_no','oldDiningTable')">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="txtCapacity"><b>Capacity : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <input type="number" id="txtCapacity" class="form-control" placeholder="eg: 4"
+                                                           required min="1" max="50"
+                                                           onkeyup="textFieldBinder(txtCapacity,'^[1-9]\\d{0,1}$','diningTable','capacity','oldDiningTable')">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="cmbStatus"><b>Status : <span style="color:red; font-size:24px">*</span></b></label>
+                                                    <select id="cmbStatus" class="form-control" required
+                                                            onchange="comboBoxBinder(cmbStatus,'','diningTable','status','oldDiningTable')"></select>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="text-right">
+                                            <button class="btn btn-outline-info" type="button" id="btnClear" style="width: 25%">
+                                                <i class="fas fa-recycle mr-2"></i> Clear
+                                            </button>
+                                            <button class="btn btn-outline-warning" type="submit" id="btnUpdate" style="width: 25%">
+                                                <i class="fas fa-edit mr-2"></i> Update
+                                            </button>
+                                            <button class="btn btn-outline-success" type="submit" id="btnAdd" style="width: 25%">
+                                                <i class='fas fa-plus-circle mr-2'></i> Add
+                                            </button>
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- TABLE -->
+                            <div class="row p-3 formcontent" id="divTable">
+                                <div class="container-fluid">
+
+                                    <input type="button" class="btn tblbtnprint font-weight-bold" value="Print Table"
+                                           id="btnPrintTable" onclick="btnPrintTableMC()"/>
+
+                                    <div class="float-right">
+                                        <input placeholder="Search" class="form-control" type="text" id="txtSearchName"/>
+                                    </div>
+
+                                </div>
+
+                                <hr/>
+
+                                <div class="table-responsive" id="tableParent" class="table-container ml-2">
+                                    <script>
+                                        var metadata = [
+                                            {name: 'Table ID', search: true, datatype: 'text', property: 'table_id'},
+                                            {name: 'Table No', search: true, datatype: 'text', property: 'table_no'},
+                                            {name: 'Capacity', search: true, datatype: 'text', property: 'capacity'},
+                                            {name: 'Status', search: true, datatype: 'text', property: 'status'}
+                                        ];
+                                        table("tableParent", "tblDiningTable", metadata, true);
+                                    </script>
+                                </div>
+
+                                <div>
+                                    <div style="display: inline-block ; float: left">
+                                        <select class="form-control input" id="cmbPageSize" style="width: 80px;">
+                                            <option selected value="10">10</option>
+                                            <option value="15">15</option>
+                                            <option value="30">30</option>
+                                            <option value="500">500</option>
+                                            <option value="1000">1000</option>
+                                        </select>
+                                        <script>
+                                            cmbPageSize.onchange = function () {
+                                                activepage = 1;
+                                                btnSearchMC();
+                                            };
+                                        </script>
+                                    </div>
+                                    <div style="display: inline-block; margin-left: 10px;">
+                                        <ul id="pagination" class="pagination"></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <div id="err" style="display:none;"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IndianVibz : Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+
+    <!-- jQuery + Bootstrap -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- FontAwesome -->
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+
+    <!-- Project JS -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/sweetalert.min.js"></script>
+
+    <!--  Force IndianVibz colors (override other CSS) -->
+    <style>
+        :root{
+            --iv-orange:#ff9800;
+            --iv-red:#f44336;
+        }
+
+        body{
+            background: url("resources/image/background.png") center/cover fixed;
+        }
+
+        /*  Force navbar gradient */
+        .iv-navbar{
+            background: linear-gradient(135deg, var(--iv-orange), var(--iv-red)) !important;
+        }
+
+        /* Section title */
+        .iv-section-title{
+            color:#fff;
+            font-weight:900;
+            text-shadow:0 2px 6px rgba(0,0,0,0.65);
+            margin:28px 0 14px;
+        }
+
+        /* Tiles grid */
+        .iv-tiles{
+            display:grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap:18px;
+        }
+        @media(max-width:1200px){ .iv-tiles{ grid-template-columns: repeat(2,1fr); } }
+        @media(max-width:576px){ .iv-tiles{ grid-template-columns: 1fr; } }
+
+        /* Tile */
+        .iv-tile{
+            background: rgba(255,255,255,0.94);
+            border-radius:14px;
+            padding:18px;
+            display:flex;
+            align-items:center;
+            box-shadow:0 10px 22px rgba(0,0,0,0.25);
+            cursor:pointer;
+            transition:0.15s;
+            min-height:95px;
+        }
+        .iv-tile:hover{
+            transform:translateY(-4px);
+            box-shadow:0 16px 30px rgba(0,0,0,0.35);
+        }
+
+        /* Icon box */
+        .iv-ico{
+            width:72px;
+            height:72px;
+            border-radius:16px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-right:16px;
+            background:rgba(255,152,0,0.18);
+        }
+        .iv-ico i{ font-size:34px; }
+
+        /* Text */
+        .iv-text .iv-name{
+            font-size:18px;
+            font-weight:900;
+            margin:0;
+            color:#222;
+        }
+        .iv-text .iv-sub{
+            font-size:12px;
+            margin-top:5px;
+            color:#666;
+        }
+
+        /* Make content have readable background */
+        .iv-content-wrap{
+            background: rgba(0,0,0,0.25);
+            border-radius: 14px;
+            padding: 15px 18px 25px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div id="dismiss"><i class="fas fa-arrow-left"></i></div>
+
+        <div class="sidebar-header text-center">
+            <h3>IndianVibz</h3>
+        </div>
+
+        <ul class="list-unstyled components">
+            <li><a href="/mainwindow"><i class="fas fa-home"></i> Dashboard</a></li>
+
+            <!-- Administration -->
+            <li class="dropdown">
+                <a href="#adminMenu" data-toggle="collapse" class="dropdown-toggle">
+                    <i class="fas fa-user-shield"></i> Administration
+                </a>
+                <ul class="collapse list-unstyled" id="adminMenu">
+                    <li class="EMPLOYEE"><a href="/employee">Employee</a></li>
+                    <li class="USER"><a href="/user">User</a></li>
+                    <li class="PRIVILAGE"><a href="/privilage">Privilege</a></li>
+                </ul>
+            </li>
+
+            <!-- Menu -->
+            <li class="dropdown">
+                <a href="#menuMenu" data-toggle="collapse" class="dropdown-toggle">
+                    <i class="fas fa-utensils"></i> Menu
+                </a>
+                <ul class="collapse list-unstyled" id="menuMenu">
+                    <li class="MENUCATEGORY"><a href="/menucategory">Menu Category</a></li>
+                    <li class="MENUITEM"><a href="/menuitem">Menu Item</a></li>
+                </ul>
+            </li>
+
+            <!-- Orders -->
+            <li class="dropdown">
+                <a href="#orderMenu" data-toggle="collapse" class="dropdown-toggle">
+                    <i class="fas fa-receipt"></i> Orders & Kitchen
+                </a>
+                <ul class="collapse list-unstyled" id="orderMenu">
+                    <li class="ORDERS"><a href="/orders">Orders</a></li>
+                    <li class="ORDERITEM"><a href="/orderitem">Order Items</a></li>
+                </ul>
+            </li>
+
+            <!-- Billing -->
+            <li class="dropdown">
+                <a href="#billingMenu" data-toggle="collapse" class="dropdown-toggle">
+                    <i class="fas fa-cash-register"></i> Billing
+                </a>
+                <ul class="collapse list-unstyled" id="billingMenu">
+                    <li class="BILL"><a href="/bill">Bill</a></li>
+                    <li class="PAYMENT"><a href="/payment">Payment</a></li>
+                </ul>
+            </li>
+
+            <!-- Customers & Loyalty -->
+            <li class="dropdown">
+                <a href="#customerMenu" data-toggle="collapse" class="dropdown-toggle">
+                    <i class="fas fa-users"></i> Customers & Loyalty
+                </a>
+                <ul class="collapse list-unstyled" id="customerMenu">
+                    <li class="CUSTOMER"><a href="/customer">Customers</a></li>
+                    <li class="LOYALTYACCOUNT"><a href="/loyaltyaccount">Loyalty Accounts</a></li>
+                    <li class="LOYALTYTRANSACTION"><a href="/loyaltytransaction">Loyalty Transactions</a></li>
+                </ul>
+            </li>
+
+            <!-- Inventory -->
+            <li class="dropdown">
+                <a href="#invMenu" data-toggle="collapse" class="dropdown-toggle">
+                    <i class="fas fa-boxes"></i> Inventory
+                </a>
+                <ul class="collapse list-unstyled" id="invMenu">
+                    <li class="INVENTORYITEM"><a href="/inventoryitem">Inventory Item</a></li>
+                    <li class="STOCKMOVEMENT"><a href="/stockmovement">Stock Movement</a></li>
+                    <li class="GOODSRECEIPT"><a href="/goodsreceipt">Goods Receipt</a></li>
+                </ul>
+            </li>
+
+            <!-- Purchase -->
+            <li class="dropdown">
+                <a href="#purchaseMenu" data-toggle="collapse" class="dropdown-toggle">
+                    <i class="fas fa-shopping-cart"></i> Purchase
+                </a>
+                <ul class="collapse list-unstyled" id="purchaseMenu">
+                    <li class="SUPPLIER"><a href="/supplier">Suppliers</a></li>
+                    <li class="PURCHASEORDER"><a href="/purchaseorder">Purchase Orders</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="content">
+
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark iv-navbar">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="/mainwindow" style="color:#fff">
+                            <i class="fas fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="text-white font-weight-bold m-0">IndianVibz Dashboard</h2>
+                    <small class="text-white-50">Administration • Orders • Billing • Inventory</small>
+                </div>
+
+                <!-- User -->
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" data-toggle="dropdown">
+                        <img id="profileImage" class="profileImage" style="background:#fff;">
+                        <span id="lblLogUser">Admin</span>
+                        &nbsp;<small class="text-white-50" id="spnDesignation"></small>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" onclick="btnSignoutMC()">
+                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container-fluid">
+            <div class="iv-content-wrap">
+
+                <!-- Administration -->
+                <h3 class="iv-section-title">Administration & Reports</h3>
+                <div class="iv-tiles">
+                    <div class="iv-tile EMPLOYEE" onclick="window.location.assign('/employee')">
+                        <div class="iv-ico"><i class="fas fa-users" style="color:#1976d2"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Employee</p>
+                            <p class="iv-sub">Manage staff details</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile USER" onclick="window.location.assign('/user')">
+                        <div class="iv-ico"><i class="fas fa-user" style="color:#43a047"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">User</p>
+                            <p class="iv-sub">System user accounts</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile PRIVILAGE" onclick="window.location.assign('/privilage')">
+                        <div class="iv-ico"><i class="fas fa-user-shield" style="color:#e53935"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Privilege</p>
+                            <p class="iv-sub">Role permissions</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile REPORT" onclick="window.location.assign('/reports')">
+                        <div class="iv-ico">
+                            <i class="fas fa-chart-line" style="color:#6a1b9a"></i>
+                        </div>
+                        <div class="iv-text">
+                            <p class="iv-name">Reports</p>
+                            <p class="iv-sub">Sales & system reports</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <h3 class="iv-section-title">Menu Management</h3>
+                <div class="iv-tiles">
+                    <div class="iv-tile MENUCATEGORY" onclick="window.location.assign('/menucategory')">
+                        <div class="iv-ico"><i class="fas fa-list" style="color:#ffb300"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Menu Category</p>
+                            <p class="iv-sub">Create & manage categories</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile MENUITEM" onclick="window.location.assign('/menuitem')">
+                        <div class="iv-ico"><i class="fas fa-utensils" style="color:#d32f2f"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Menu Item</p>
+                            <p class="iv-sub">Foods & prices</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders -->
+                <h3 class="iv-section-title">Orders & Kitchen</h3>
+                <div class="iv-tiles">
+                    <div class="iv-tile ORDERS" onclick="window.location.assign('/orders')">
+                        <div class="iv-ico"><i class="fas fa-receipt" style="color:#00acc1"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Orders</p>
+                            <p class="iv-sub">Manage customer orders</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile ORDERITEM" onclick="window.location.assign('/orderitem')">
+                        <div class="iv-ico"><i class="fas fa-fire" style="color:#ff7043"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Order Items</p>
+                            <p class="iv-sub">Kitchen item list</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing -->
+                <h3 class="iv-section-title">Billing</h3>
+                <div class="iv-tiles">
+                    <div class="iv-tile BILL" onclick="window.location.assign('/bill')">
+                        <div class="iv-ico"><i class="fas fa-file-invoice" style="color:#6a1b9a"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Bill</p>
+                            <p class="iv-sub">Create customer bills</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile PAYMENT" onclick="window.location.assign('/payment')">
+                        <div class="iv-ico"><i class="fas fa-money-bill-wave" style="color:#2e7d32"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Payment</p>
+                            <p class="iv-sub">Manage payments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers & Loyalty -->
+                <h3 class="iv-section-title">Customers & Loyalty</h3>
+                <div class="iv-tiles">
+                    <div class="iv-tile CUSTOMER" onclick="window.location.assign('/customer')">
+                        <div class="iv-ico"><i class="fas fa-users" style="color:#1976d2"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Customer</p>
+                            <p class="iv-sub">Manage customer details</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile LOYALTYACCOUNT" onclick="window.location.assign('/loyaltyaccount')">
+                        <div class="iv-ico"><i class="fas fa-id-card" style="color:#6a1b9a"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Loyalty Account</p>
+                            <p class="iv-sub">Customer loyalty accounts</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile LOYALTYTRANSACTION" onclick="window.location.assign('/loyaltytransaction')">
+                        <div class="iv-ico"><i class="fas fa-coins" style="color:#ef6c00"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Loyalty Transaction</p>
+                            <p class="iv-sub">Points earned / redeemed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory -->
+                <h3 class="iv-section-title">Inventory Management</h3>
+                <div class="iv-tiles">
+                    <div class="iv-tile INVENTORYITEM" onclick="window.location.assign('/inventoryitem')">
+                        <div class="iv-ico"><i class="fas fa-box" style="color:#1565c0"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Inventory Item</p>
+                            <p class="iv-sub">Stock items master</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile STOCKMOVEMENT" onclick="window.location.assign('/stockmovement')">
+                        <div class="iv-ico"><i class="fas fa-exchange-alt" style="color:#ef6c00"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Stock Movement</p>
+                            <p class="iv-sub">IN/OUT stock logs</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile GOODSRECEIPT" onclick="window.location.assign('/goodsreceipt')">
+                        <div class="iv-ico"><i class="fas fa-truck-loading" style="color:#00897b"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Goods Receipt</p>
+                            <p class="iv-sub">Purchase GRN records</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Purchase -->
+                <h3 class="iv-section-title">Purchase</h3>
+                <div class="iv-tiles">
+                    <div class="iv-tile SUPPLIER" onclick="window.location.assign('/supplier')">
+                        <div class="iv-ico"><i class="fas fa-truck" style="color:#00897b"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Supplier</p>
+                            <p class="iv-sub">Suppliers master</p>
+                        </div>
+                    </div>
+
+                    <div class="iv-tile PURCHASEORDER" onclick="window.location.assign('/purchaseorder')">
+                        <div class="iv-ico"><i class="fas fa-file-signature" style="color:#d32f2f"></i></div>
+                        <div class="iv-text">
+                            <p class="iv-name">Purchase Order</p>
+                            <p class="iv-sub">Create & manage POs</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="overlay"></div>
+    </div>
+</div>
+
+<script>
+    // Sidebar open/close
+    $('#dismiss, .overlay').on('click', function () {
+        $('#sidebar').removeClass('active');
+        $('.overlay').removeClass('active');
+    });
+    $('#sidebarCollapse').on('click', function () {
+        $('#sidebar').addClass('active');
+        $('.overlay').addClass('active');
+        $('.collapse.in').toggleClass('in');
+        $('a[aria-expanded=true]').attr('aria-expanded', 'false');
+    });
+
+    // Load user + photo
+    window.onload = function () {
+        if (session.getObject("loginuser") != null) {
+
+            let loggedUserName = session.getObject("loginuser").loginusername;
+            let loggedUser = httpRequest("/user/getuser/" + loggedUserName, "GET");
+            session.setObject('activeuser', loggedUser);
+
+            if (loggedUser.employeeId != undefined) {
+
+                if (loggedUser.employeeId.photo != null) {
+                    profileImage.src = atob(loggedUser.employeeId.photo);
+                } else {
+                    profileImage.src = 'resources/image/admin.png';
+                }
+
+                lblLogUser.innerHTML = loggedUser.userName;
+                spnDesignation.innerHTML = loggedUser.employeeId.designationId.name;
+
+                // privilege hide/show
+                applyMenuVisibility();
+
+            } else {
+                window.location.assign("/login");
+            }
+
+        } else {
+            window.location.assign("/login");
+        }
+    };
+
+    // Hide tiles if privilage select=false
+    function applyMenuVisibility() {
+        const modules = [
+            "EMPLOYEE","USER","PRIVILAGE",
+            "MENUCATEGORY","MENUITEM",
+            "ORDERS","ORDERITEM",
+            "BILL","PAYMENT",
+            "CUSTOMER","LOYALTYACCOUNT","LOYALTYTRANSACTION",
+            "SUPPLIER","PURCHASEORDER",
+            "INVENTORYITEM","STOCKMOVEMENT","GOODSRECEIPT"
+        ];
+
+        modules.forEach(mod=>{
+            try{
+                const p = httpRequest("../privilage?module=" + mod, "GET");
+                if(!p || !p.select){
+                    hideModule(mod);
+                }
+            }catch(e){
+                hideModule(mod);
+            }
+        });
+    }
+
+    function hideModule(cls){
+        const els = document.getElementsByClassName(cls);
+        for(let i=0;i<els.length;i++){
+            els[i].style.display="none";
+        }
+    }
+
+    function btnSignoutMC() {
+        swal({
+            title: "Do you want to sign out?",
+            icon: "warning",
+            buttons: true,
+            closeOnClickOutside: false
+        }).then((ok) => {
+            if (ok) window.location.assign('/logout');
+        });
+    }
+</script>
+
+</body>
+</html>

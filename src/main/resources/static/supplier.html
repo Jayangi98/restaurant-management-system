@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>IndianVibz : Supplier Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/bootstrap/css/font-awesome.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+    <link rel="stylesheet" href="resources/style/supplier.css">
+
+    <style>
+        .table-container { width: auto; overflow-x: auto !important; }
+        .dashbordbody { padding: 10px; }
+    </style>
+
+    <!-- Icons -->
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+    <!-- Vendor JS -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JS -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="resources/script/sweetalert.min.js"></script>
+
+    <!-- Module JS -->
+    <script src="supplier.js"></script>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div id="content">
+        <nav class="navbar navbar-expand-lg cardhead">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow" style="color:#fff;">
+                            <i class="fa fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="iv-title m-0">Supplier Management</h2>
+                    <div class="text-white-50" style="font-size: 12px;">
+                        Manage suppliers (name, phone, email, address)
+                    </div>
+                </div>
+
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 190px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown">
+                                    <img id="profileImage" class="profileImage">
+                                    <span class="loggedUserNameField" id="lblLogUser">User</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#" data-toggle="modal"
+                                       data-target="#settingsModal">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="btnSignoutMC()">
+                                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+        </nav>
+
+<!--        <nav class="navbar navbar-expand-lg cardhead">-->
+<!--            <div class="container-fluid">-->
+<!--                <div class="text-center w-100">-->
+<!--                    <h2 class="iv-title m-0">Supplier Management</h2>-->
+<!--                    <div class="text-white-50" style="font-size: 12px;">-->
+<!--                        Manage suppliers (name, phone, email, address)-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </nav>-->
+
+        <div class="container-fluid dashbordbody p-0">
+
+            <div class="row" id="ui">
+                <div class="col-md-12">
+                    <div class="card cardstyle">
+                        <div class="card-body">
+
+                            <ul class="nav nav-tabs mb-2">
+                                <li class="nav-item" onclick="changeTab('form')">
+                                    <a class="nav-link active" id="tbForm" href="#">Supplier Add Form</a>
+                                </li>
+                                <li class="nav-item" onclick="changeTab('table')">
+                                    <a class="nav-link" id="tbTable" href="#">Supplier View Table</a>
+                                </li>
+                            </ul>
+
+                            <!-- FORM -->
+                            <div class="row p-3" style="background-color: #DADDE1" id="divFrom">
+                                <div class="col-md-12">
+                                    <form id="supplierForm" onsubmit="return false">
+
+                                        <div class="row">
+                                            <div class="col-md-12 pull-right text-right">
+                                                <p class="font-weight-bold text-dark">
+                                                    <span style="color:red; font-size:24px"><b>*</b></span> Required
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+
+                                            <!-- Supplier Name -->
+                                            <div class="col-md-8">
+                                                <div class="form-group">
+                                                    <label for="txtSupplierName">
+                                                        Supplier Name : <span style="color:red; font-size:15px">*</span>
+                                                    </label>
+                                                    <input type="text" id="txtSupplierName"
+                                                           placeholder="Enter supplier name"
+                                                           class="form-control" required
+                                                           onkeyup="textFieldBinder(txtSupplierName,'^([A-Za-z0-9\\s\\.,\\-&/]{2,})$','supplier','supplier_name','oldsupplier')">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <!-- Phone -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="txtPhone">
+                                                        Phone : <span style="color:red; font-size:15px">*</span>
+                                                    </label>
+                                                    <input type="text" id="txtPhone"
+                                                           placeholder="07xxxxxxxx or 0xxxxxxxxx"
+                                                           class="form-control" required
+                                                           onkeyup="textFieldBinder(txtPhone,'^0\\d{9}$','supplier','phone','oldsupplier')">
+                                                </div>
+                                            </div>
+
+                                            <!-- Email -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="txtEmail">Email :</label>
+                                                    <input type="text" id="txtEmail"
+                                                           placeholder="example@gmail.com (optional)"
+                                                           class="form-control"
+                                                           onkeyup="textFieldBinder(txtEmail,'^$|^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$','supplier','email','oldsupplier')">
+                                                </div>
+                                            </div>
+
+                                            <!-- Address -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="txtAddress">Address :</label>
+                                                    <input type="text" id="txtAddress"
+                                                           placeholder="Enter address (optional)"
+                                                           class="form-control"
+                                                           onkeyup="textFieldBinder(txtAddress,'^.*$','supplier','address','oldsupplier')">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="text-right">
+                                            <button class="btn btn-outline-info" type="button" id="btnClear" style="width: 25%">
+                                                <i class="fas fa-recycle mr-2"></i> Clear
+                                            </button>
+                                            <button class="btn btn-outline-warning" type="submit" id="btnUpdate" style="width: 25%">
+                                                <i class="fas fa-edit mr-2"></i> Update
+                                            </button>
+                                            <button class="btn btn-outline-success" type="submit" id="btnAdd" style="width: 25%">
+                                                <i class='fas fa-plus-circle mr-2'></i> Add
+                                            </button>
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- TABLE -->
+                            <div class="row p-3 formcontent" id="divTable">
+                                <div class="container-fluid">
+
+                                    <input type="button" class="btn tblbtnprint font-weight-bold" value="Print Table"
+                                           id="btnPrintTable" onclick="btnPrintTableMC()"/>
+
+                                    <div class="float-right">
+                                        <input placeholder="Search" class="form-control" type="text"
+                                               id="txtSearchName"/>
+                                    </div>
+                                </div>
+
+                                <hr/>
+
+                                <div class="table-responsive" id="tableParent">
+                                    <script>
+                                        var metadata = [
+                                            {name: 'ID', search: true, datatype: 'text', property: 'supplier_id'},
+                                            {name: 'Name', search: true, datatype: 'text', property: 'supplier_name'},
+                                            {name: 'Phone', search: true, datatype: 'text', property: 'phone'},
+                                            {name: 'Email', search: true, datatype: 'text', property: 'email'},
+                                            {name: 'Address', search: true, datatype: 'text', property: 'address'}
+                                        ];
+                                        table("tableParent", "tblSupplier", metadata, true);
+                                    </script>
+                                </div>
+
+                                <div class="mt-2">
+                                    <div style="display: inline-block ; float: left">
+                                        <select class="form-control input" id="cmbPageSize" style="width: 80px;">
+                                            <option selected value="10">10</option>
+                                            <option value="15">15</option>
+                                            <option value="30">30</option>
+                                            <option value="500">500</option>
+                                        </select>
+                                        <script>
+                                            cmbPageSize.onchange = function () {
+                                                activepage = 1;
+                                                btnSearchMC();
+                                            };
+                                        </script>
+                                    </div>
+
+                                    <div style="display: inline-block; margin-left: 10px;">
+                                        <ul id="pagination" class="pagination"></ul>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <div id="err" style="display:none;"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

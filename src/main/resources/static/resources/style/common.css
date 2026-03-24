@@ -1,0 +1,256 @@
+/* ==============================
+   IndianVibz Restaurant Theme
+   Reusable for all modules
+================================ */
+
+:root{
+    --iv-primary:#0b1f2a;       /* deep navy */
+    --iv-secondary:#123b2f;     /* deep green */
+    --iv-accent:#ff7a00;        /* saffron */
+    --iv-accent-2:#ffcc00;      /* golden */
+    --iv-surface: rgba(255,255,255,0.10);
+    --iv-surface-2: rgba(255,255,255,0.16);
+    --iv-border: rgba(255,255,255,0.25);
+    --iv-text:#ffffff;
+    --iv-text-soft: rgba(255,255,255,0.82);
+}
+
+body{
+    background: url("../image/background.png") no-repeat center center fixed;
+    background-size: cover;
+    color: var(--iv-text);
+}
+
+/* Dark overlay so text is readable */
+body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+            rgba(0,0,0,0.65),
+            rgba(0,0,0,0.55)
+    );
+    z-index:-1;
+}
+
+/* Navbar */
+.navbar{
+    background: linear-gradient(90deg, rgba(11,31,42,0.95), rgba(18,59,47,0.95)) !important;
+    border-bottom: 1px solid var(--iv-border);
+}
+
+/* Sidebar glass look */
+#sidebar{
+    background: rgba(10, 15, 20, 0.75) !important;
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--iv-border);
+}
+#sidebar .sidebar-header{
+    background: transparent !important;
+    border-bottom: 1px solid var(--iv-border);
+}
+#sidebar .components a{
+    color: var(--iv-text-soft) !important;
+    border-radius: 10px;
+    margin: 4px 10px;
+}
+#sidebar .components a:hover{
+    background: rgba(255,122,0,0.16) !important;
+    color: #fff !important;
+}
+
+/* Main card (glass) */
+.cardstyle{
+    border: 1px solid var(--iv-border) !important;
+    border-radius: 18px !important;
+    background: var(--iv-surface) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.cardhead{
+    border-radius: 18px 18px 0 0 !important;
+    background: linear-gradient(90deg, rgba(255,122,0,0.92), rgba(255,204,0,0.75)) !important;
+    color: #1b1b1b !important;
+}
+
+.formcontent{
+    border: 1px solid var(--iv-border) !important;
+    border-radius: 14px !important;
+    background: var(--iv-surface-2) !important;
+}
+
+/* Buttons */
+.btn-info{
+    background: rgba(255,122,0,0.95) !important;
+    border: 1px solid rgba(255,122,0,0.95) !important;
+    color: #1a1a1a !important;
+    font-weight: 700;
+}
+.btn-info:hover{
+    background: rgba(255,204,0,0.95) !important;
+    border-color: rgba(255,204,0,0.95) !important;
+}
+
+.tblbtnprint{
+    border-radius: 12px;
+    border: 1px solid var(--iv-border);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    font-weight: 700;
+}
+.tblbtnprint:hover{
+    background: rgba(255,122,0,0.20);
+}
+
+/* Inputs */
+.form-control{
+    border-radius: 12px !important;
+    border: 1px solid rgba(255,255,255,0.25) !important;
+    background: rgba(255,255,255,0.10) !important;
+    color: #fff !important;
+}
+.form-control::placeholder{
+    color: rgba(255,255,255,0.60) !important;
+}
+
+/* Validation colors (keep your logic) */
+.invalid .form-control{ background-color: rgba(255, 105, 135, 0.35) !important; }
+.valid .form-control{ background-color: rgba(80, 200, 120, 0.30) !important; }
+.updated .form-control{ background-color: rgba(255, 214, 102, 0.35) !important; }
+
+/* Small visual enhancements */
+.nav-tabs .nav-link{
+    border-radius: 12px 12px 0 0 !important;
+    color: rgba(255,255,255,0.85) !important;
+}
+.nav-tabs .nav-link.active{
+    background: rgba(255,122,0,0.18) !important;
+    border-color: var(--iv-border) !important;
+    color: #fff !important;
+}
+#divFrom{
+    background: #f1f3f5 !important;  /* soft light background */
+    border-radius: 12px;
+}
+#divFrom label{
+    color: #2b2b2b !important;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+#divFrom .form-control,
+#divFrom select,
+#divFrom textarea{
+    background: #fff !important;
+    color: #212529 !important;
+    border: 1.5px solid #ced4da !important;
+}
+
+#divFrom .form-control::placeholder{
+    color: #6c757d !important;
+}
+
+#divFrom .form-control:focus,
+#divFrom select:focus,
+#divFrom textarea:focus{
+    border-color: #ff7a00;
+    box-shadow: 0 0 0 0.2rem rgba(255,122,0,0.25);
+}
+#print-form{
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px dashed #ff7a00;
+}
+
+#divFrom label span{
+    color: #d32f2f;
+    font-size: 18px;
+    margin-left: 4px;
+}
+
+.invalid .form-control{
+    background-color: #ffe5e5;
+}
+
+.valid .form-control{
+    background-color: #e9f7ef;
+}
+
+.updated .form-control{
+    background-color: #fff3cd;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 998;
+}
+
+
+.overlay.active {
+    display: block;
+}
+.bntVisibity{
+    cursor: not-allowed;
+}
+
+
+.profileImage {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+}
+
+/* ===== Unified Top Header ===== */
+.iv-top-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.iv-top-subtitle {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+
+/* ===== Table inner white ===== */
+.table-responsive table {
+    background: #ffffff !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-responsive thead th {
+    background: #2f353b !important;
+    color: #ffffff !important;
+    border-color: #dee2e6 !important;
+}
+
+.table-responsive tbody td {
+    background: #ffffff !important;
+    color: #212529 !important;
+}
+
+.table-responsive tbody tr:nth-child(even) td {
+    background: #f8f9fa !important;
+}
+
+.table-responsive tbody tr:hover td {
+    background: #fff3e0 !important;
+}
+
+
+
+
+
+
+

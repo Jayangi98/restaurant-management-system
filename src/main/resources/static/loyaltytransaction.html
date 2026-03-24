@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>IndianVibz : Loyalty Transactions</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/bootstrap/css/font-awesome.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+    <link rel="stylesheet" href="resources/style/loyaltytransaction.css">
+
+    <!-- Vendor JS -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JS -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="resources/script/sweetalert.min.js"></script>
+
+    <!-- Module JS -->
+    <script src="loyaltytransaction.js"></script>
+</head>
+
+<body>
+<div class="wrapper">
+    <div id="content">
+
+<!--        <nav class="navbar navbar-expand-lg cardhead">-->
+<!--            <div class="container-fluid">-->
+<!--                <div class="text-center w-100">-->
+<!--                    <h2 class="iv-title m-0">Loyalty Transaction Management</h2>-->
+<!--                    <div class="text-white-50" style="font-size: 12px;">-->
+<!--                        Add / update customer loyalty point transactions-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </nav>-->
+        <nav class="navbar navbar-expand-lg cardhead">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow" style="color:#fff;">
+                            <i class="fa fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="iv-title m-0">Loyalty Transaction Management</h2>
+                    <div class="text-white-50" style="font-size: 12px;">
+                        Add / update customer loyalty point transactions
+                    </div>
+                </div>
+
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 190px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown">
+                                    <img id="profileImage" class="profileImage">
+                                    <span class="loggedUserNameField" id="lblLogUser">User</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#" data-toggle="modal"
+                                       data-target="#settingsModal">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="btnSignoutMC()">
+                                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+        </nav>
+
+        <div class="container-fluid dashbordbody">
+
+            <div class="card cardstyle">
+                <div class="card-body">
+
+                    <ul class="nav nav-tabs mb-3">
+                        <li class="nav-item" onclick="changeTab('form')">
+                            <a class="nav-link active" id="tbForm" href="#">Transaction Form</a>
+                        </li>
+                        <li class="nav-item" onclick="changeTab('table')">
+                            <a class="nav-link" id="tbTable" href="#">Transaction Table</a>
+                        </li>
+                    </ul>
+
+                    <!-- FORM -->
+                    <div id="divFrom" class="p-3" style="background-color:#DADDE1;">
+                        <form onsubmit="return false">
+
+                            <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <p class="font-weight-bold text-dark">
+                                        <span style="color:red; font-size:24px"><b>*</b></span> Required
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <!-- Customer -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Customer <span style="color:red; font-size:15px">*</span></label>
+                                        <select id="cmbCustomer" class="form-control"
+                                                onchange="customerChanged(); comboBoxBinder(cmbCustomer,'','loyaltyTransaction','customer_id','oldLoyaltyTransaction')"></select>
+                                        <small class="text-muted">Select customer for this transaction</small>
+                                    </div>
+                                </div>
+
+                                <!-- Order (Optional) -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Order (Optional)</label>
+                                        <select id="cmbOrder" class="form-control"
+                                                onchange="comboBoxBinder(cmbOrder,'','loyaltyTransaction','order_id','oldLoyaltyTransaction')"></select>
+                                        <small class="text-muted">Orders for selected customer</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <!-- Type -->
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Transaction Type <span style="color:red; font-size:15px">*</span></label>
+                                        <select id="cmbTxnType" class="form-control"
+                                                onchange="comboBoxBinder(cmbTxnType,'','loyaltyTransaction','txn_type','oldLoyaltyTransaction')">
+                                            <option value="">Select Type</option>
+                                            <option value="EARN">EARN</option>
+                                            <option value="REDEEM">REDEEM</option>
+                                            <option value="ADJUST">ADJUST</option>
+                                        </select>
+                                        <small class="text-muted">Change values to match your enum</small>
+                                    </div>
+                                </div>
+
+                                <!-- Points -->
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Points <span style="color:red; font-size:15px">*</span></label>
+                                        <input type="number" id="txtPoints" class="form-control" min="1"
+                                               placeholder="Enter points"
+                                               onkeyup="numberFieldBinder(txtPoints,'^[0-9]+$','loyaltyTransaction','points','oldLoyaltyTransaction')"
+                                               onchange="numberFieldBinder(txtPoints,'^[0-9]+$','loyaltyTransaction','points','oldLoyaltyTransaction')">
+                                    </div>
+                                </div>
+
+                                <!-- Created At -->
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Created At</label>
+                                        <input type="text" id="txtCreatedAt" class="form-control" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reason -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Reason</label>
+                                        <textarea id="txtReason" class="form-control" rows="2"
+                                                  placeholder="Optional reason / notes"
+                                                  onkeyup="textFieldBinder(txtReason,'^.*$','loyaltyTransaction','reason','oldLoyaltyTransaction')"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-right">
+                                <button class="btn btn-outline-info" type="button" id="btnClear" style="width: 25%">
+                                    <i class="fas fa-recycle mr-2"></i> Clear
+                                </button>
+                                <button class="btn btn-outline-warning" type="submit" id="btnUpdate" style="width: 25%">
+                                    <i class="fas fa-edit mr-2"></i> Update
+                                </button>
+                                <button class="btn btn-outline-success" type="submit" id="btnAdd" style="width: 25%">
+                                    <i class="fas fa-plus-circle mr-2"></i> Add
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div id="divTable" class="p-3">
+
+                        <div class="row mb-2">
+                            <div class="col-md-4">
+                                <input placeholder="Search by customer / order / type / points"
+                                       class="form-control" type="text" id="txtSearchName"/>
+                            </div>
+
+                            <div class="col-md-8 text-right">
+                                <button class="btn tblbtnprint font-weight-bold" id="btnPrintTable" onclick="btnPrintTableMC()">
+                                    Print Table
+                                </button>
+                            </div>
+                        </div>
+
+                        <hr/>
+
+                        <div id="tableParent" class="table-responsive">
+                            <script>
+                                var metadata = [
+                                    {name:'Txn ID', search:true, datatype:'text', property:'txn_id'},
+                                    {name:'Customer', search:true, datatype:'text', property:'customer.full_name'},
+                                    {name:'Phone', search:true, datatype:'text', property:'customer.phone'},
+                                    {name:'Order ID', search:true, datatype:'text', property:'order_id'},
+                                    {name:'Type', search:true, datatype:'text', property:'txn_type'},
+                                    {name:'Points', search:true, datatype:'text', property:'points'},
+                                    {name:'Reason', search:true, datatype:'text', property:'reason'},
+                                    {name:'Created At', search:true, datatype:'text', property:'created_at'}
+                                ];
+                                table("tableParent", "tblLoyaltyTransaction", metadata, true);
+                            </script>
+                        </div>
+
+                        <div class="mt-3">
+                            <div style="display:inline-block; float:left;">
+                                <select class="form-control input" id="cmbPageSize" style="width:80px;">
+                                    <option selected value="10">10</option>
+                                    <option value="15">15</option>
+                                    <option value="30">30</option>
+                                    <option value="500">500</option>
+                                </select>
+                            </div>
+                            <div style="display:inline-block; margin-left:10px;">
+                                <ul id="pagination" class="pagination"></ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+                    <div id="err" style="display:none;"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

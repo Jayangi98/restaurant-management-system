@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>IndianVibz : Inventory Item</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="resources/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/bootstrap/css/font-awesome.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="resources/style/home.css">
+    <link rel="stylesheet" href="resources/style/common.css">
+    <link rel="stylesheet" href="resources/style/style3.css">
+
+    <style>
+        .table-container { width: auto; overflow-x: auto !important; }
+        .cardstyle { margin-top: 10px; }
+    </style>
+
+    <!-- Icons -->
+    <script defer src="resources/fontawesome/js/solid.js"></script>
+    <script defer src="resources/fontawesome/js/fontawesome.js"></script>
+
+    <!-- Vendor JS -->
+    <script src="resources/jquery/jquery-3.4.1.min.js"></script>
+    <script src="resources/jquery/popper.min.js"></script>
+    <script src="resources/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JS helpers -->
+    <script src="resources/script/common.bitproject.js"></script>
+    <script src="resources/script/mainWindow.js"></script>
+    <script src="resources/script/sweetalert.min.js"></script>
+
+    <!-- Module JS -->
+    <script src="inventoryitem.js"></script>
+</head>
+
+<body>
+<div class="wrapper">
+    <div id="content">
+
+        <nav class="navbar navbar-expand-lg cardhead">
+            <div class="container-fluid">
+
+                <div class="float-left">
+                    <button type="button" id="sidebarCollapse" class="btn btn-dark btn-lg">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-dark btn-lg ml-3 rounded-circle">
+                        <a href="http://localhost:8080/mainwindow" style="color:#fff;">
+                            <i class="fa fa-home"></i>
+                        </a>
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <h2 class="iv-title m-0">Inventory Item Management</h2>
+                    <div class="text-white-50" style="font-size: 12px;">
+                        Manage Inventory
+                    </div>
+                </div>
+
+                <form class="form-inline my-2 my-lg-0 mr-2 float-right">
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" style="width: 190px" href="#"
+                                   id="navbarDropdownMenuLink" data-toggle="dropdown">
+                                    <img id="profileImage" class="profileImage">
+                                    <span class="loggedUserNameField" id="lblLogUser">User</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#" data-toggle="modal"
+                                       data-target="#settingsModal">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </a>
+                                    <a class="dropdown-item" href="#" onclick="btnSignoutMC()">
+                                        <i class="fas fa-sign-out-alt"></i> Sign Out
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+            </div>
+        </nav>
+
+        <div class="container-fluid p-0">
+            <div class="card cardstyle">
+                <div class="card-body">
+
+                    <ul class="nav nav-tabs mb-2">
+                        <li class="nav-item" onclick="changeTab('form')">
+                            <a class="nav-link active" id="tbForm" href="#">Item Form</a>
+                        </li>
+                        <li class="nav-item" onclick="changeTab('table')">
+                            <a class="nav-link" id="tbTable" href="#">Item Table</a>
+                        </li>
+                    </ul>
+
+                    <!-- =========================
+                         FORM
+                         ========================= -->
+                    <div class="p-3" style="background-color:#DADDE1" id="divFrom">
+                        <form onsubmit="return false">
+
+                            <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <p class="font-weight-bold text-dark">
+                                        <span style="color:red; font-size:24px"><b>*</b></span> Required
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="row">
+
+<!--                                <div class="col-md-3">-->
+<!--                                    <div class="form-group">-->
+<!--                                        <label>Item ID :</label>-->
+<!--                                        <input type="text" id="txtItemId" class="form-control" disabled>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label>Item Name : <span style="color:red; font-size:24px">*</span></label>
+                                        <input type="text" id="txtItemName" class="form-control" placeholder="ex: Rice, Cheese, Tomato">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Unit : <span style="color:red; font-size:15px">*</span></label>
+                                        <input type="text" id="txtUnit" class="form-control" placeholder="ex: Kg, L, Pcs">
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Reorder Level : <span style="color:red; font-size:15px">*</span></label>
+                                        <input type="number" step="0.01" id="txtReorderLevel" class="form-control" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Current Qty : <span style="color:red; font-size:15px">*</span></label>
+                                        <input type="number" step="0.01" id="txtCurrentQty" class="form-control" placeholder="0.00">
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="text-right">
+                                <button class="btn btn-outline-info" type="button" id="btnClear">
+                                    <i class="fas fa-recycle mr-2"></i> Clear
+                                </button>
+                                <button class="btn btn-outline-warning" type="button" id="btnUpdate">
+                                    <i class="fas fa-edit mr-2"></i> Update
+                                </button>
+                                <button class="btn btn-outline-danger" type="button" id="btnDelete">
+                                    <i class="fas fa-trash mr-2"></i> Delete
+                                </button>
+                                <button class="btn btn-outline-success" type="button" id="btnAdd">
+                                    <i class="fas fa-plus-circle mr-2"></i> Add
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <!-- =========================
+                         TABLE
+                         ========================= -->
+                    <div class="row p-3 formcontent" id="divTable">
+                        <div class="container-fluid">
+
+                            <input type="button" class="btn tblbtnprint font-weight-bold"
+                                   value="Print Table" id="btnPrintTable" onclick="btnPrintTableMC()"/>
+
+                            <div class="float-right">
+                                <input placeholder="Search (id / name / unit)" class="form-control" type="text"
+                                       id="txtSearchName"/>
+                            </div>
+                        </div>
+
+                        <hr/>
+
+                        <div class="table-responsive" id="tableParent">
+                            <script>
+                                var metadata = [
+                                    {name: 'ID', search: true, datatype: 'text', property: 'inventory_item_id'},
+                                    {name: 'Item Name', search: true, datatype: 'text', property: 'item_name'},
+                                    {name: 'Unit', search: true, datatype: 'text', property: 'unit'},
+                                    {name: 'Reorder Level', search: true, datatype: 'text', property: 'reorder_level'},
+                                    {name: 'Current Qty', search: true, datatype: 'text', property: 'current_qty'}
+                                ];
+                                table("tableParent", "tblInventoryItem", metadata, true);
+                            </script>
+                        </div>
+
+                        <div class="mt-2">
+                            <div style="display:inline-block; float:left">
+                                <select class="form-control input" id="cmbPageSize" style="width:80px;">
+                                    <option selected value="10">10</option>
+                                    <option value="15">15</option>
+                                    <option value="30">30</option>
+                                    <option value="500">500</option>
+                                </select>
+                                <script>
+                                    cmbPageSize.onchange = function () {
+                                        activepage = 1;
+                                        btnSearchMC();
+                                    };
+                                </script>
+                            </div>
+
+                            <div style="display:inline-block; margin-left:10px;">
+                                <ul id="pagination" class="pagination"></ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+                    <div id="err" style="display:none;"></div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
